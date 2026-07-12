@@ -8,15 +8,19 @@
   --color-accent: #1f3d34;
   --color-accent-hover: #163029;
   --color-on-accent: #f4f6f3;
+  --color-hero-fill: #101612;
   --color-hero-veil: linear-gradient(
     105deg,
-    rgba(15, 22, 18, 0.72) 0%,
-    rgba(15, 22, 18, 0.35) 48%,
-    rgba(15, 22, 18, 0.15) 100%
+    rgba(15, 22, 18, 0.78) 0%,
+    rgba(15, 22, 18, 0.42) 42%,
+    rgba(15, 22, 18, 0.12) 68%,
+    rgba(15, 22, 18, 0.04) 100%
   );
 
+  /* 2-font strategy: Pretendard for reading, Cormorant for titles only */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-sans: 'Outfit', 'Helvetica Neue', sans-serif;
 
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -54,6 +58,7 @@ body {
   font-weight: 400;
   font-size: 1.05rem;
   line-height: 1.65;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -137,6 +142,7 @@ button {
 
 .eyebrow {
   margin: 0 0 var(--space-sm);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -157,7 +163,10 @@ button {
   margin: 0 0 var(--space-lg);
   max-width: var(--text-max);
   color: var(--color-ink-soft);
+  font-family: var(--font-sans);
   font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .reveal {
@@ -194,37 +203,73 @@ button {
   min-height: 100svh;
   display: grid;
   color: var(--color-on-accent);
+  background: var(--color-hero-fill);
 }
 
 .hero__media {
   position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
+  background: var(--color-hero-fill);
   animation: heroSettle 1.4s var(--ease-out) both;
 }
 
 .hero__media img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 35% 20%;
-  transform: scale(1.04);
+  /* LOCKED X — figure on the right; Y lowered to fill bottom empty margin with photo */
+  object-position: 40% 60%;
+  transform: translate(18%, -14%) scale(1.42);
+  transform-origin: 45% 52%;
+}
+
+@media (max-width: 720px) {
+  .hero__media img {
+    object-position: 42% 58%;
+    transform: translate(14%, -10%) scale(1.5);
+    transform-origin: 48% 50%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero__media img {
+    object-position: 40% 60%;
+    transform: translate(17%, -12%) scale(1.4);
+    transform-origin: 45% 52%;
+  }
 }
 
 .hero__veil {
   position: absolute;
   inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Gradient only — solid fill stays on .hero__media behind the photo */
   background: var(--color-hero-veil);
 }
 
 .hero__content {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   align-self: end;
   width: min(100%, var(--content-max));
   margin: 0 auto;
   padding: clamp(6rem, 18vh, 9rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 8vh, 5rem);
   animation: fadeRise 1s var(--ease-out) 0.15s both;
+}
+
+.hero__copy {
+  max-width: min(34rem, 48vw);
+}
+
+@media (max-width: 720px) {
+  .hero__copy {
+    max-width: 100%;
+  }
 }
 
 .hero__brand {
@@ -238,14 +283,17 @@ button {
 
 .hero__position {
   margin: 0;
+  font-family: var(--font-sans);
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .hero__subposition {
   margin: 0.35rem 0 0;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   opacity: 0.82;
@@ -254,7 +302,9 @@ button {
 .hero__support {
   margin: var(--space-md) 0 var(--space-lg);
   max-width: 28rem;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
+  font-weight: 400;
   line-height: 1.55;
   opacity: 0.9;
 }
@@ -272,6 +322,7 @@ button {
   text-decoration: none;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   transition: background 220ms ease, transform 220ms ease;
@@ -383,6 +434,7 @@ button {
   margin: 0;
   max-width: 42rem;
   color: var(--color-ink-soft);
+  font-family: var(--font-sans);
 }
 
 @media (min-width: 800px) {
@@ -440,6 +492,7 @@ button {
   margin: 0;
   max-width: 40rem;
   color: var(--color-ink-soft);
+  font-family: var(--font-sans);
 }
 
 .storage-roots {

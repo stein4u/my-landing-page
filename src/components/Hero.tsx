@@ -20,20 +20,22 @@ export function Hero() {
         <img
           src={siteMeta.portraitSrc}
           alt=""
-          width={1066}
-          height={1599}
+          width={599}
+          height={800}
         />
         <div className="hero__veil" />
       </div>
 
       <div className="hero__content">
-        <h1 className="hero__brand">{pickLocale(hero.brand, locale)}</h1>
-        <p className="hero__position">{pickLocale(hero.position, locale)}</p>
-        <p className="hero__subposition">{pickLocale(hero.subposition, locale)}</p>
-        <p className="hero__support">{pickLocale(hero.support, locale)}</p>
-        <a className="btn" href={mailHref}>
-          {pickLocale(ui.emailCta, locale)}
-        </a>
+        <div className="hero__copy">
+          <h1 className="hero__brand">{pickLocale(hero.brand, locale)}</h1>
+          <p className="hero__position">{pickLocale(hero.position, locale)}</p>
+          <p className="hero__subposition">{pickLocale(hero.subposition, locale)}</p>
+          <p className="hero__support">{pickLocale(hero.support, locale)}</p>
+          <a className="btn" href={mailHref}>
+            {pickLocale(ui.emailCta, locale)}
+          </a>
+        </div>
       </div>
     </header>
   )
