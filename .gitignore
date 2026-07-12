@@ -5,6 +5,7 @@ build/
 .next/
 .astro/
 out/
+*.tsbuildinfo
 
 # Env
 .env
