@@ -92,6 +92,8 @@ function heroIntro() {
     .from('.reveal-up', { y: 30, opacity: 0, duration: 1.2, stagger: 0.12 }, 0.5)
     .from('.hero__role', { opacity: 0, duration: 0.6 }, 0.8)
     .from('.hero__scroll', { opacity: 0, duration: 1 }, 1)
+    .from('.hero__brands > .mono, .hero__brands-row', { y: 20, opacity: 0, duration: 1, stagger: 0.1 }, 0.9)
+    .from('.hero__brands-row .brand', { y: 16, scale: 0.4, opacity: 0, duration: 1, stagger: 0.1, ease: 'back.out(2.2)' }, 1.1)
     .from('.nav > *', { y: -30, opacity: 0, duration: 1, stagger: 0.06 }, 0.3)
 
   const roles = [
@@ -156,6 +158,10 @@ function scrollScenes() {
     y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out',
     scrollTrigger: { trigger: '.about__body', start: 'top 85%' },
   })
+  gsap.from('.stat__logos .brand', {
+    scale: 0, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'back.out(2.5)',
+    scrollTrigger: { trigger: '.stats', start: 'top 85%' },
+  })
   $$('[data-count]').forEach((el) => {
     const v = { n: 0 }
     gsap.to(v, {
@@ -177,8 +183,8 @@ function scrollScenes() {
   })
   $$('.era').forEach((era) => {
     const visibleBeforePin = era.offsetLeft < innerWidth * 0.8
-    gsap.from(era.querySelector('.era__body, p'), {
-      y: 60, opacity: 0, duration: 1, ease: 'power3.out',
+    gsap.from(era.querySelectorAll('.era__logos, .era__body, .era--end > p'), {
+      y: 60, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out',
       scrollTrigger: visibleBeforePin
         ? { trigger: '.journey__pin', start: 'top 75%' }
         : { trigger: era, containerAnimation: horiz, start: 'left 80%' },
