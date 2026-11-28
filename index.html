@@ -2,27 +2,364 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Stein Park — Silicon-validated systems thinker. Tier-1 AP · modem V&V."
-    />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-    />
+    <title>Stein Park — Silicon-validated systems thinker</title>
+    <meta name="description" content="Stein Park — 26+ years in silicon-adjacent software. AP & modem verification and validation for Apple, Meta, Google and Samsung." />
+    <meta name="theme-color" content="#05060a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="Stein Park — Silicon-validated systems thinker" />
+    <meta property="og:description" content="26+ years in silicon-adjacent software. AP & modem V&V for Apple, Meta, Google and Samsung." />
+    <meta property="og:image" content="https://steinpark.netlify.app/stein-park-portrait.jpg" />
+    <meta property="og:url" content="https://steinpark.netlify.app/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Stein Park</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Boot loader -->
+    <div class="loader" id="loader">
+      <div class="loader__log" id="loaderLog"></div>
+      <div class="loader__bottom">
+        <span class="mono">BOOTING STEIN.PARK // SILICON V&amp;V</span>
+        <span class="loader__count" id="loaderCount">000</span>
+      </div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+    </div>
+
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__ring"><span class="cursor__label"></span></div>
+      <div class="cursor__dot"></div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <header class="nav">
+      <a href="#top" class="nav__logo" data-magnetic data-hover>
+        <span class="nav__logo-mark">SP</span>
+        <span class="nav__logo-text">Stein Park</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#about" data-hover>About</a>
+        <a href="#journey" data-hover>Journey</a>
+        <a href="#work" data-hover>Work</a>
+        <a href="#now" data-hover>Now</a>
+        <a href="#evidence" data-hover>Evidence</a>
+      </nav>
+      <div class="nav__meta mono">
+        <span class="status-dot"></span>
+        <span>SEOUL <span id="clock">--:--:--</span></span>
+      </div>
+      <a href="#contact" class="nav__cta" data-magnetic data-hover>Contact</a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" data-scene="0">
+        <div class="hero__top mono">
+          <span>[ PORTFOLIO — 2026 ]</span>
+          <span class="hero__coords">37.5665° N · 126.9780° E</span>
+          <span>SAMSUNG SYSTEM LSI</span>
+        </div>
+
+        <div class="hero__center">
+          <p class="hero__eyebrow mono reveal-up">
+            <span class="chip-tag">TIER-1 AP</span>
+            <span class="chip-tag">MODEM V&amp;V</span>
+            <span class="chip-tag">26+ YRS</span>
+          </p>
+          <h1 class="hero__title">
+            <span class="hero__line"><span class="hero__word" data-split>Stein</span></span>
+            <span class="hero__line"><span class="hero__word hero__word--outline" data-split>Park</span></span>
+          </h1>
+          <p class="hero__role">
+            <span class="mono hero__role-prefix">&gt;_</span>
+            <span id="roleScramble">Silicon-validated systems thinker</span>
+          </p>
+        </div>
+
+        <div class="hero__bottom">
+          <p class="hero__tagline reveal-up">
+            Let me help you <em>innovate</em> the right moves for your interests.
+          </p>
+          <div class="hero__scroll mono">
+            <span>SCROLL TO BOOT</span>
+            <span class="hero__scroll-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about section" id="about" data-scene="1">
+        <div class="section__label mono"><span>01</span> About</div>
+        <div class="about__grid">
+          <figure class="about__portrait" data-cursor="Hello">
+            <div class="about__portrait-inner">
+              <img src="/stein-park-portrait.jpg" alt="Portrait of Stein Park" />
+              <div class="about__scan"></div>
+            </div>
+            <figcaption class="mono">
+              <span>ID: STEIN.PARK</span>
+              <span>STATUS: VALIDATED ✓</span>
+            </figcaption>
+          </figure>
+          <div class="about__content">
+            <h2 class="about__statement" data-words>
+              Twenty-six years in silicon-adjacent software — from flash firmware to Tier-1 application processors, making complex silicon behave under real product constraints.
+            </h2>
+            <p class="about__body">
+              Senior engineer at <strong>Samsung System LSI</strong> with a career spanning flash storage firmware, Cupertino-resident Apple AP support, Galaxy mobile AP validation, Meta XR, Google Nexus/Pixel power work, Volmue AP collaboration, and current CP / Slim Modem silicon verification &amp; validation.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <span class="stat__num"><span data-count="26">0</span>+</span>
+                <span class="stat__label mono">Years engineering</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num">$<span data-count="4">0</span>B+</span>
+                <span class="stat__label mono">Business growth supported</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num"><span data-count="4">0</span></span>
+                <span class="stat__label mono">Tier-1 partners</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num"><span data-count="3">0</span></span>
+                <span class="stat__label mono">Patents filed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="partners">
+          <div class="partners__track">
+            <span>APPLE</span><i>✦</i><span>META</span><i>✦</i><span>GOOGLE</span><i>✦</i><span>SAMSUNG</span><i>✦</i><span>VOLMUE</span><i>✦</i>
+            <span>APPLE</span><i>✦</i><span>META</span><i>✦</i><span>GOOGLE</span><i>✦</i><span>SAMSUNG</span><i>✦</i><span>VOLMUE</span><i>✦</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOURNEY (horizontal) -->
+      <section class="journey" id="journey" data-scene="2">
+        <div class="journey__head">
+          <div class="section__label mono"><span>02</span> Journey</div>
+          <h2 class="section__title" data-split-title>From flash firmware<br /><em>to Tier-1 silicon</em></h2>
+        </div>
+        <div class="journey__pin">
+          <div class="journey__track">
+            <article class="era">
+              <span class="era__year">1996<small>—2005</small></span>
+              <div class="era__body">
+                <span class="era__tag mono">Phase 01 · Foundations</span>
+                <h3>Drivers to NAND FTL</h3>
+                <p>Started in printer and scanner device drivers (Fuji Xerox, EPSON), then Samsung Handset Platform and deep NAND/FTL work for SmartMedia, MMC and mass storage — bad-block schemes, mapping, wear leveling and power recovery.</p>
+              </div>
+            </article>
+            <article class="era">
+              <span class="era__year">2006<small>—2011</small></span>
+              <div class="era__body">
+                <span class="era__tag mono">Phase 02 · Cupertino &amp; San Jose</span>
+                <h3>Apple resident</h3>
+                <p>Long-term dispatcher and SSI senior manager for Apple mobile projects: FPGA and silicon V&amp;V, storage IP, on-site issue resolution for iPod, iPhone and AP programs. Appreciation Award for business growth over $4B.</p>
+              </div>
+            </article>
+            <article class="era">
+              <span class="era__year">2011<small>—</small></span>
+              <div class="era__body">
+                <span class="era__tag mono">Phase 03 · System LSI return</span>
+                <h3>Galaxy / MX</h3>
+                <p>Next-generation application processor software: eMMC, UFS, SSD stacks and FTL consulting, with extensive Galaxy mobile AP verification &amp; validation at MX (Suwon).</p>
+              </div>
+            </article>
+            <article class="era">
+              <span class="era__year">NOW</span>
+              <div class="era__body">
+                <span class="era__tag mono">Phase 04 · XR → Pixel → Modem</span>
+                <h3>Meta · Google · Volmue · CP</h3>
+                <p>Tier-1 AP experience applied to XR (Meta), Nexus / Pixel DVFS and power optimization (Google), Volmue AP co-development (2023), and today CP / Slim Modem silicon verification &amp; validation.</p>
+              </div>
+            </article>
+            <div class="era era--end">
+              <p class="mono">// to be continued</p>
+              <span class="era__end-big">Next<em>?</em></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="work section" id="work" data-scene="1">
+        <div class="section__label mono"><span>03</span> Engagements</div>
+        <h2 class="section__title" data-split-title>Engagements that<br /><em>shaped the craft</em></h2>
+
+        <div class="cards">
+          <article class="card" data-tilt data-cursor="Apple">
+            <div class="card__glow"></div>
+            <header><span class="card__brand">Apple</span><span class="mono card__year">2006—2012</span></header>
+            <h3>Mobile AP verification &amp; validation</h3>
+            <p>AP work for iPod and iPhone programs during Americas residency — FPGA &amp; silicon V&amp;V, PPN characterization, ASB / yield support, storage porting (Whimory FTL, TFS4, MOREX-II).</p>
+            <footer class="mono">iPod Shuffle · Nano · Touch · iPhone</footer>
+          </article>
+          <article class="card" data-tilt data-cursor="Galaxy">
+            <div class="card__glow"></div>
+            <header><span class="card__brand">Samsung MX</span><span class="mono card__year">2012—</span></header>
+            <h3>Galaxy mobile AP V&amp;V</h3>
+            <p>Verification and validation for Galaxy application processors — eMMC protocol, boot sequence review, UFS spec review, and silicon validation across storage, mobile and automotive.</p>
+            <footer class="mono">eMMC · UFS · Boot · Automotive</footer>
+          </article>
+          <article class="card" data-tilt data-cursor="XR">
+            <div class="card__glow"></div>
+            <header><span class="card__brand">Meta</span><span class="mono card__year">Recent</span></header>
+            <h3>XR program</h3>
+            <p>Mobile AP and Tier-1 customer experience applied to XR silicon and system validation — bridging consumer AP rigor with spatial computing constraints.</p>
+            <footer class="mono">XR silicon · System validation</footer>
+          </article>
+          <article class="card" data-tilt data-cursor="Pixel">
+            <div class="card__glow"></div>
+            <header><span class="card__brand">Google</span><span class="mono card__year">Recent</span></header>
+            <h3>Nexus / Pixel chipset power</h3>
+            <p>DVFS table creation and power optimization for Pixel chipset series — practical bring-up where performance and thermal budgets meet product schedules.</p>
+            <footer class="mono">DVFS · Power · Thermal</footer>
+          </article>
+          <article class="card" data-tilt data-cursor="Volmue">
+            <div class="card__glow"></div>
+            <header><span class="card__brand">Volmue</span><span class="mono card__year">2023</span></header>
+            <h3>AP development collaboration</h3>
+            <p>Co-developed an application processor with an overseas research institute, extending System LSI practices into partner co-development.</p>
+            <footer class="mono">AP co-development</footer>
+          </article>
+          <article class="card card--live" data-tilt data-cursor="Live">
+            <div class="card__glow"></div>
+            <header><span class="card__brand">Samsung</span><span class="mono card__year"><i class="status-dot"></i>Current</span></header>
+            <h3>CP / Slim Modem silicon V&amp;V</h3>
+            <p>Corresponding on CP programs with Slim Modem silicon verification and validation — continuing the thread of making complex silicon behave.</p>
+            <footer class="mono">CP · Slim Modem · V&amp;V</footer>
+          </article>
+        </div>
+
+        <div class="roots">
+          <div class="roots__head">
+            <span class="mono">// legacy.storage</span>
+            <h3>Storage roots — FTL &amp; NAND</h3>
+            <p>Earlier depth in Flash Translation Layer design, analysis and firmware for SmartMedia, MMC, SD, SecureMMC and NAND controllers.</p>
+          </div>
+          <svg class="roots__circuit" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 60 H180 L210 20 H420 L450 60 H600 L630 100 H880 L910 60 H1200" />
+            <path d="M0 90 H120 L150 60 H300 M520 60 L560 20 H760 L790 60 M960 60 L990 100 H1200" />
+          </svg>
+          <div class="roots__grid">
+            <div class="root"><span class="mono">0x01</span><h4>SSFDC / SmartMedia FTL</h4><p>Block-mapping FTL and filesystem work; ECC and real-time bad-block handling.</p></div>
+            <div class="root"><span class="mono">0x02</span><h4>Whimory &amp; SecureMMC</h4><p>NAND FTL with interleaving and enhanced BBM; Kremlin SecureMMC / OMA DRM integration.</p></div>
+            <div class="root"><span class="mono">0x03</span><h4>cFTL · DBSR · Multicube</h4><p>Sector mapper designs, descriptor-based remapping and multi-channel MLC FTL studies.</p></div>
+            <div class="root"><span class="mono">0x04</span><h4>Publications &amp; patents</h4><p>FTL algorithm publications (STAFF lineage) and nonvolatile memory mapping control patents.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOW -->
+      <section class="now section" id="now" data-scene="3">
+        <div class="section__label mono"><span>04</span> Exploring now</div>
+        <h2 class="section__title" data-split-title>What occupies<br /><em>attention today</em></h2>
+        <div class="interests">
+          <article class="interest" data-hover>
+            <span class="interest__idx mono">A</span>
+            <div class="interest__orb interest__orb--a"></div>
+            <h3>Agentic AI</h3>
+            <p>Autonomous artificial intelligence for the goal.</p>
+          </article>
+          <article class="interest" data-hover>
+            <span class="interest__idx mono">B</span>
+            <div class="interest__orb interest__orb--b"></div>
+            <h3>New frontier computing</h3>
+            <p>A quantum and neuromorphic next-generation computing paradigm.</p>
+          </article>
+          <article class="interest" data-hover>
+            <span class="interest__idx mono">C</span>
+            <div class="interest__orb interest__orb--c"></div>
+            <h3>Human–machine synergy</h3>
+            <p>Technology to collaborate and expand our capabilities.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EVIDENCE -->
+      <section class="evidence section" id="evidence" data-scene="3">
+        <div class="section__label mono"><span>05</span> Evidence on the shelf</div>
+        <h2 class="section__title" data-split-title>Awards, patents<br /><em>&amp; publications</em></h2>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="awards" data-hover role="tab">Awards <sup>4</sup></button>
+          <button class="tab" data-tab="patents" data-hover role="tab">Patents <sup>3</sup></button>
+          <button class="tab" data-tab="pubs" data-hover role="tab">Publications <sup>3</sup></button>
+          <span class="tabs__indicator"></span>
+        </div>
+
+        <div class="panels">
+          <ul class="panel is-active" data-panel="awards">
+            <li><span class="mono">2011</span><strong>Appreciation Award</strong><em>Continuous growth of business over $4B sales — Samsung SSI</em></li>
+            <li><span class="mono">2005</span><strong>SecureMMC Best Award Project</strong><em>Embedded Software — Samsung</em></li>
+            <li><span class="mono">2003</span><strong>Excellent Award Project</strong><em>High Quality SW Development — Samsung</em></li>
+            <li><span class="mono">2003</span><strong>Mocha Best Award Project</strong><em>Samsung Handset Platform — Samsung</em></li>
+          </ul>
+          <ul class="panel" data-panel="patents">
+            <li><span class="mono">US</span><strong>Nonvolatile memory, mapping control apparatus and method of the same</strong><em>US 2006/0200617 A1</em></li>
+            <li><span class="mono">US</span><strong>Flash memory and mapping control apparatus and method for flash memory</strong><em>US 2005/0132127 A1</em></li>
+            <li><span class="mono">KR</span><strong>비휘발성 메모리, 이를 위한 사상 제어 장치 및 방법</strong><em>KR 20050002960A</em></li>
+          </ul>
+          <ul class="panel" data-panel="pubs">
+            <li><span class="mono">2007</span><strong>A flash driver algorithm minimizing block erasure (STAFF Revision)</strong><em>with Tae-Sun Chung</em></li>
+            <li><span class="mono">2004</span><strong>LSTAFF — FTL System Software for Large Block Flash Memory</strong><em>Reviewer</em></li>
+            <li><span class="mono">2004</span><strong>STAFF (State Transition Applied Fast Flash)</strong><em>with Tae-Sun Chung, Myung-Jin Jung, Bumsoo Kim</em></li>
+          </ul>
+        </div>
+
+        <div class="skills">
+          <div class="skills__row" data-velocity="1">
+            <div class="skills__track">
+              <span>Silicon verification &amp; validation</span><i>◆</i><span>Application processor bring-up</span><i>◆</i><span>Slim modem / CP support</span><i>◆</i><span>FTL / NAND flash firmware</span><i>◆</i>
+              <span>Silicon verification &amp; validation</span><i>◆</i><span>Application processor bring-up</span><i>◆</i><span>Slim modem / CP support</span><i>◆</i><span>FTL / NAND flash firmware</span><i>◆</i>
+            </div>
+          </div>
+          <div class="skills__row skills__row--rev" data-velocity="-1">
+            <div class="skills__track">
+              <span>UFS · eMMC · SSD stacks</span><i>◆</i><span>FPGA &amp; silicon validation</span><i>◆</i><span>Tier-1 on-site engineering</span><i>◆</i><span>Embedded software leadership</span><i>◆</i>
+              <span>UFS · eMMC · SSD stacks</span><i>◆</i><span>FPGA &amp; silicon validation</span><i>◆</i><span>Tier-1 on-site engineering</span><i>◆</i><span>Embedded software leadership</span><i>◆</i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact" data-scene="4">
+        <div class="section__label mono"><span>06</span> Contact</div>
+        <h2 class="contact__title" data-split-title>Let's work<br /><em>together</em></h2>
+        <p class="contact__sub">Let's talk about silicon, systems, and the problems worth solving next.</p>
+        <div class="contact__actions">
+          <a href="mailto:csteinpark@gmail.com" class="btn btn--primary" data-magnetic data-cursor="Write">
+            <span class="btn__fill"></span>
+            <span class="btn__text">csteinpark@gmail.com</span>
+            <span class="btn__arrow">↗</span>
+          </a>
+          <button class="btn btn--ghost" id="copyEmail" data-magnetic data-hover>
+            <span class="btn__text">Copy email</span>
+          </button>
+          <a href="https://www.linkedin.com/in/hyung-seok-park-58436761/" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic data-hover>
+            <span class="btn__text">LinkedIn</span>
+            <span class="btn__arrow">↗</span>
+          </a>
+        </div>
+        <footer class="footer mono">
+          <span>© 2026 Stein Park</span>
+          <span>Built with Three.js · GLSL · GSAP · Lenis</span>
+          <a href="#top" data-hover>Back to top ↑</a>
+        </footer>
+      </section>
+    </main>
+
+    <div class="toast mono" id="toast">Email copied to clipboard ✓</div>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

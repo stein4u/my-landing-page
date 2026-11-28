@@ -1,22 +1,5 @@
-# Dependencies
-node_modules/
-dist/
-build/
-.next/
-.astro/
-out/
-*.tsbuildinfo
-
-# Env
-.env
-.env.*
-!.env.example
-
-# OS / editor
-.DS_Store
-Thumbs.db
-*.log
-
-# Playwright / local tooling
-.playwright-mcp/
-agent-tools/
+node_modules
+dist
+.netlify
+.playwright-mcp
+/*.png
